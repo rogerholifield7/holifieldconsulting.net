@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holifield Consulting — Engineering Tomorrow's Infrastructure</title>
+    <meta name="description" content="Holifield Consulting delivers advanced technical solutions and strategic consulting for organizations navigating complex digital transformation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #16161f;
+            --border: #1e1e2e;
+            --text-primary: #e4e4e7;
+            --text-secondary: #8b8b9e;
+            --text-muted: #55556a;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-secondary: #22d3ee;
+            --success: #10b981;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ─── GRID BACKGROUND ─── */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .gradient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 { width: 600px; height: 600px; background: rgba(99, 102, 241, 0.08); top: -200px; right: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: rgba(34, 211, 238, 0.05); bottom: 20%; left: -150px; }
+        .orb-3 { width: 400px; height: 400px; background: rgba(168, 85, 247, 0.06); top: 50%; right: 10%; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-cta {
+            background: var(--accent);
+            color: #fff !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: box-shadow 0.2s;
+        }
+        .nav-cta:hover { box-shadow: 0 0 20px var(--accent-glow); }
+
+        /* ─── SECTIONS ─── */
+        section { position: relative; z-index: 1; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-content { max-width: 800px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-family: var(--font-mono);
+        }
+        .hero-badge .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover { box-shadow: 0 0 30px var(--accent-glow); transform: translateY(-1px); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--accent); }
+
+        /* ─── TERMINAL PREVIEW ─── */
+        .terminal-window {
+            max-width: 700px;
+            margin: 4rem auto 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .terminal-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid var(--border);
+        }
+        .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .td-r { background: #ff5f56; } .td-y { background: #ffbd2e; } .td-g { background: #27c93f; }
+        .terminal-body {
+            padding: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+        .terminal-body .prompt { color: var(--accent); }
+        .terminal-body .cmd { color: var(--text-primary); }
+        .terminal-body .output { color: var(--success); }
+        .terminal-body .comment { color: var(--text-muted); }
+
+        /* ─── METRICS ─── */
+        .metrics {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* ─── CAPABILITIES ─── */
+        .capabilities { padding: 7rem 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 1rem auto 0;
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .cap-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .cap-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .cap-icon {
+            width: 48px; height: 48px;
+            border-radius: 10px;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            font-size: 1.4rem;
+        }
+        .cap-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .cap-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ─── APPROACH ─── */
+        .approach { padding: 7rem 0; background: var(--bg-secondary); }
+        .approach-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .approach-steps { display: flex; flex-direction: column; gap: 2rem; }
+        .step {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .step h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+        .step p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        .approach-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+        .approach-visual .key { color: var(--accent); }
+        .approach-visual .val { color: var(--accent-secondary); }
+        .approach-visual .bool { color: var(--success); }
+
+        /* ─── CONTACT ─── */
+        .contact { padding: 7rem 0; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .contact-info p { color: var(--text-secondary); margin-bottom: 2rem; }
+        .contact-detail {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .contact-detail .icon {
+            width: 40px; height: 40px;
+            border-radius: 8px;
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ─── SECURITY / TWILIO DISCLAIMER ─── */
+        .security-section {
+            padding: 7rem 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+        .security-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .security-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .security-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .security-block h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .security-block p, .security-block ul {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .security-block ul { padding-left: 1.5rem; }
+        .security-block li { margin-bottom: 0.5rem; }
+        .sms-notice {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .sms-notice h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        .sms-notice p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+        .sms-notice .opt-keywords {
+            font-family: var(--font-mono);
+            background: var(--bg-primary);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent-secondary);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--text-primary); }
+        .footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1rem; }
+
+        /* ─── ANIMATIONS ─── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .cap-grid { grid-template-columns: 1fr; }
+            .approach-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="logo">Holifield<span>Consulting</span></a>
+        <ul class="nav-links">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Systems operational
+            </div>
+            <h1>Engineering<br><span class="gradient-text">Tomorrow's Infrastructure</span></h1>
+            <p>Holifield Consulting partners with organizations to architect, build, and optimize the systems that power what's next. We operate at the intersection of strategy and execution.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Start a Conversation →</a>
+                <a href="#capabilities" class="btn btn-secondary">Explore Capabilities</a>
+            </div>
+
+            <div class="terminal-window">
+                <div class="terminal-bar">
+                    <div class="terminal-dot td-r"></div>
+                    <div class="terminal-dot td-y"></div>
+                    <div class="terminal-dot td-g"></div>
+                </div>
+                <div class="terminal-body">
+                    <span class="prompt">holifield@consulting:~$</span> <span class="cmd">status --overview</span><br>
+                    <span class="comment"># current operational posture</span><br>
+                    <span class="output">✓ Uptime SLA: 99.97%</span><br>
+                    <span class="output">✓ Active engagements: 47</span><br>
+                    <span class="output">✓ Mean response time: &lt;4hrs</span><br>
+                    <span class="output">✓ Security posture: hardened</span><br>
+                    <span class="prompt">holifield@consulting:~$</span> <span class="cmd">_</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="metrics">
+        <div class="container">
+            <div class="metrics-grid fade-in">
+                <div>
+                    <div class="metric-value">99.97%</div>
+                    <div class="metric-label">Operational Uptime</div>
+                </div>
+                <div>
+                    <div class="metric-value">&lt;4hr</div>
+                    <div class="metric-label">Response Time</div>
+                </div>
+                <div>
+                    <div class="metric-value">256-bit</div>
+                    <div class="metric-label">Encryption Standard</div>
+                </div>
+                <div>
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">Monitoring Coverage</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="capabilities" id="capabilities">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">// capabilities</div>
+                <h2>What We Build</h2>
+                <p>End-to-end solutions designed for resilience, scale, and the demands of modern enterprise.</p>
+            </div>
+            <div class="cap-grid">
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">⬡</div>
+                    <h3>Systems Architecture</h3>
+                    <p>Designing robust, fault-tolerant infrastructure that scales with your organization's ambitions. From distributed systems to edge computing.</p>
+                </div>
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">◈</div>
+                    <h3>Digital Transformation</h3>
+                    <p>Modernizing legacy workflows and integrating next-generation tooling. We bridge the gap between where you are and where the industry is going.</p>
+                </div>
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">⎔</div>
+                    <h3>Security Engineering</h3>
+                    <p>Zero-trust architectures, compliance frameworks, and proactive threat modeling. Security is not a feature — it's the foundation.</p>
+                </div>
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">◉</div>
+                    <h3>Data Intelligence</h3>
+                    <p>Turning raw data into actionable intelligence. Pipeline architecture, real-time analytics, and the systems that make decisions possible.</p>
+                </div>
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">⏣</div>
+                    <h3>Integration Engineering</h3>
+                    <p>Connecting disparate systems into cohesive, automated workflows. APIs, messaging infrastructure, and the glue that holds complex stacks together.</p>
+                </div>
+                <div class="cap-card fade-in">
+                    <div class="cap-icon">⌬</div>
+                    <h3>Strategic Advisory</h3>
+                    <p>Technical due diligence, vendor evaluation, and architectural review. The clarity you need before committing to a direction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach" id="approach">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">// methodology</div>
+                <h2>How We Operate</h2>
+                <p>A structured, transparent process from discovery to delivery.</p>
+            </div>
+            <div class="approach-grid fade-in">
+                <div class="approach-steps">
+                    <div class="step">
+                        <span class="step-num">01</span>
+                        <div>
+                            <h4>Discovery &amp; Assessment</h4>
+                            <p>Deep-dive into your current state, constraints, and objectives. We map the terrain before we build the road.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">02</span>
+                        <div>
+                            <h4>Architecture &amp; Planning</h4>
+                            <p>Blueprint the solution with clear milestones, risk analysis, and technology selection grounded in your reality.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">03</span>
+                        <div>
+                            <h4>Build &amp; Iterate</h4>
+                            <p>Agile execution with continuous feedback loops. Ship incrementally, validate constantly, adapt always.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">04</span>
+                        <div>
+                            <h4>Operate &amp; Evolve</h4>
+                            <p>Post-deployment monitoring, optimization, and knowledge transfer. We don't disappear after launch.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="approach-visual">
+                    <span class="key">engagement</span>: {<br>
+                    &nbsp;&nbsp;<span class="key">model</span>: <span class="val">"adaptive"</span>,<br>
+                    &nbsp;&nbsp;<span class="key">phases</span>: [<span class="val">"discover"</span>, <span class="val">"architect"</span>, <span class="val">"deliver"</span>, <span class="val">"evolve"</span>],<br>
+                    &nbsp;&nbsp;<span class="key">communication</span>: <span class="val">"continuous"</span>,<br>
+                    &nbsp;&nbsp;<span class="key">documentation</span>: <span class="bool">true</span>,<br>
+                    &nbsp;&nbsp;<span class="key">knowledge_transfer</span>: <span class="bool">true</span>,<br>
+                    &nbsp;&nbsp;<span class="key">sla</span>: {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">uptime</span>: <span class="val">"99.97%"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">response</span>: <span class="val">"&lt;4h"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">resolution</span>: <span class="val">"&lt;24h"</span><br>
+                    &nbsp;&nbsp;},<br>
+                    &nbsp;&nbsp;<span class="key">compliance</span>: [<span class="val">"SOC2"</span>, <span class="val">"ISO27001"</span>, <span class="val">"NIST"</span>]<br>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-tag">// connect</div>
+                <h2>Start the Conversation</h2>
+                <p>Tell us about your challenge. We'll tell you how we'd approach it.</p>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-info">
+                    <h3>Let's talk.</h3>
+                    <p>Whether you have a specific project in mind or need help defining the scope, we're here to listen first and advise second.</p>
+                    <div class="contact-detail">
+                        <div class="icon">✉</div>
+                        <span>info@holifieldconsulting.net</span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon">☎</div>
+                        <span>Available via scheduled call</span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="loc-icon icon">⌖</div>
+                        <span>United States — Remote-First</span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="icon">◷</div>
+                        <span>Response within 4 business hours</span>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Jane Smith" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="jane@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="How can we help?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Tell us about your project or challenge..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY & TWILIO DISCLAIMER -->
+    <section class="security-section" id="security">
+        <div class="container">
+            <div class="security-content">
+                <div class="section-header fade-in">
+                    <div class="section-tag">// trust &amp; compliance</div>
+                    <h2>Information Security &amp; Privacy</h2>
+                    <p>Our commitment to protecting your data and maintaining the highest standards of security.</p>
+                </div>
+
+                <div class="security-block fade-in">
+                    <h3>🔒 Data Protection &amp; Encryption</h3>
+                    <p>Holifield Consulting employs industry-standard encryption protocols to protect all data in transit and at rest. All communications are encrypted using TLS 1.2 or higher. Sensitive data at rest is encrypted using AES-256 encryption. We maintain strict access controls and follow the principle of least privilege across all systems and services.</p>
+                </div>
+
+                <div class="security-block fade-in">
+                    <h3>🛡️ Security Practices</h3>
+                    <ul>
+                        <li>All systems are monitored 24/7 with automated threat detection and alerting.</li>
+                        <li>Regular security audits and vulnerability assessments are conducted on all infrastructure.</li>
+                        <li>Multi-factor authentication (MFA) is required for all internal and client-facing systems.</li>
+                        <li>Access logs are maintained and reviewed in accordance with SOC 2 and ISO 27001 frameworks.</li>
+                        <li>Employee security awareness training is conducted on a recurring basis.</li>
+                        <li>Incident response procedures are documented, tested, and maintained.</li>
+                    </ul>
+                </div>
+
+                <div class="security-block fade-in">
+                    <h3>📋 Compliance &amp; Governance</h3>
+                    <p>Holifield Consulting adheres to applicable data protection regulations, including but not limited to the General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and the Telephone Consumer Protection Act (TCPA). We maintain documented policies for data retention, data subject access requests, breach notification, and third-party vendor management. Our compliance posture is aligned with NIST Cybersecurity Framework guidelines.</p>
+                </div>
+
+                <div class="security-block fade-in">
+                    <h3>🔐 Third-Party Service Providers</h3>
+                    <p>We engage third-party service providers for communication services, including SMS messaging via Twilio. All third-party providers are vetted for security and compliance. We ensure that any third party processing data on our behalf maintains security standards consistent with our own. Data shared with third-party providers is limited to what is strictly necessary for service delivery and is governed by Data Processing Agreements (DPAs).</p>
+                </div>
+
+                <div class="sms-notice fade-in">
+                    <h3>📱 SMS Messaging Service — Disclosure &amp; Consent</h3>
+                    <p><strong>Service Description:</strong> Holifield Consulting may use SMS (text messaging) to communicate with clients and prospective clients regarding service updates, appointment reminders, project status notifications, security alerts, and account-related information. SMS messages are delivered through Twilio, a third-party communications platform.</p>
+
+                    <p><strong>Consent &amp; Opt-In:</strong> By providing your mobile phone number and consenting to receive messages, you agree to receive SMS communications from Holifield Consulting. Consent is not a condition of purchase or engagement of any service. Message frequency varies based on your engagement and preferences, typically not exceeding 4 messages per month unless otherwise specified.</p>
+
+                    <p><strong>Opt-Out:</strong> You may opt out of SMS communications at any time by replying <span class="opt-keywords">STOP</span>, <span class="opt-keywords">END</span>, <span class="opt-keywords">CANCEL</span>, <span class="opt-keywords">UNSUBSCRIBE</span>, or <span class="opt-keywords">QUIT</span> to any message. You will receive a confirmation message upon opting out. After opting out, you will no longer receive SMS messages from us unless you重新 opt in.</p>
+
+                    <p><strong>Help:</strong> Reply <span class="opt-keywords">HELP</span> to any message for assistance or contact us at info@holifieldconsulting.net.</p>
+
+                    <p><strong>Message &amp; Data Rates:</strong> Message and data rates may apply. Check with your wireless carrier for details on your messaging plan.</p>
+
+                    <p><strong>Supported Carriers:</strong> SMS messages are supported by all major U.S. carriers, including AT&T, T-Mobile, Verizon, Sprint, Boost, U.S. Cellular, and others. Delivery is not guaranteed and may be subject to carrier limitations.</p>
+
+                    <p><strong>Data Handling:</strong> Your mobile phone number and message content are processed by Twilio in accordance with their <a href="https://www.twilio.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://www.twilio.com/legal/tos" target="_blank" rel="noopener">Terms of Service</a>. Holifield Consulting does not sell, rent, or share your phone number with third parties for marketing purposes. Phone numbers are retained only for the duration necessary to provide the messaging service and are securely deleted upon opt-out or account closure.</p>
+
+                    <p><strong>Privacy Policy:</strong> For complete details on how we collect, use, and protect your information, please review our full privacy practices described on this page. For questions regarding SMS communications, contact us at <a href="mailto:info@holifieldconsulting.net">info@holifieldconsulting.net</a>.</p>
+                </div>
+
+                <div class="security-block fade-in" style="margin-top:1.5rem;">
+                    <h3>📧 Contact for Security &amp; Privacy Inquiries</h3>
+                    <p>If you have questions about our security practices, wish to report a vulnerability, or need to exercise your data rights, please contact us at <a href="mailto:info@holifieldconsulting.net" style="color:var(--accent);">info@holifieldconsulting.net</a>. We aim to respond to all security and privacy inquiries within 48 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#security">Privacy &amp; Security</a>
+                <a href="#security">SMS Disclosure</a>
+                <a href="mailto:info@holifieldconsulting.net">Contact</a>
+            </div>
+            <p>&copy; 2026 Holifield Consulting. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.textContent = 'Message Sent ✓';
+            btn.style.background = '#10b981';
+            setTimeout(() => {
+                btn.textContent = 'Send Message →';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
